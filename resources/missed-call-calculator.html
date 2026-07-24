@@ -127,5 +127,31 @@
   ['calls','missed','ltv'].forEach(function(id){document.getElementById(id).addEventListener('input',calc);});
   calc();
 </script>
+<script>
+/* HubSpot lead capture (added 2026-07-18) — portal 246781305, form "Ms. Frankie — Website Lead" */
+var HS_PORTAL_ID='246781305';
+var HS_FORM_GUID='5dc1aba9-35e2-4af0-a0f1-e6db0709a95a';
+function hsSubmit(fields){
+  var payload={fields:[],context:{pageUri:location.href,pageName:document.title}};
+  Object.keys(fields).forEach(function(k){if(fields[k])payload.fields.push({objectTypeId:'0-1',name:k,value:fields[k]});});
+  var m=document.cookie.match(/hubspotutk=([^;]+)/);if(m)payload.context.hutk=m[1];
+  try{var hsUrl='https://api-na2.hsforms.com/submissions/v3/integration/submit/'+HS_PORTAL_ID+'/'+HS_FORM_GUID;
+  var hsBody=JSON.stringify(payload);
+  fetch(hsUrl,{method:'POST',headers:{'Content-Type':'application/json'},body:hsBody})
+  .then(function(r){if(!r.ok)throw 0;})
+  .catch(function(){try{fetch(hsUrl.replace('api-na2.','api.'),{method:'POST',headers:{'Content-Type':'application/json'},body:hsBody});}catch(e){}});
+  }catch(e){}
+}
+/* Wire the lead-magnet email form (previously captured nothing). */
+document.querySelectorAll('form[data-tag]').forEach(function(f){
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var em=f.querySelector('input[type=email]');
+    if(!em||!em.value)return;
+    hsSubmit({email:em.value});
+    f.innerHTML='<p style="margin:0;font-weight:600;color:var(--teal)">Got it — it’s on its way to '+em.value.replace(/</g,'&lt;')+'. Keep an eye on your inbox.</p>';
+  });
+});
+</script>
 </body>
 </html>
