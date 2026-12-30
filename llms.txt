@@ -1,0 +1,21 @@
+# Ms. Frankie — AI Voice Receptionist
+
+> Ms. Frankie is an AI voice receptionist for appointment-based practices. She answers every phone call 24/7, answers common questions, recommends the right service, books appointments, sends confirmations, captures detailed messages, and flags urgent calls for the team.
+
+## Honest status
+- Currently onboarding our first practices; no customer list or testimonials are claimed.
+- The demo recording on the site is a scripted demo (84 seconds), labeled as such: a caller with neck pain is recommended a targeted massage service and booked.
+- Pricing is discussed on the demo call. Published market context: AI receptionists in healthcare/aesthetics commonly run about $299-$699/month.
+- Integrations with booking/practice systems are verified during setup per practice; no integration is guaranteed sight unseen.
+- Patient/client information is handled with HIPAA-conscious care (encryption in transit and at rest, logged interactions, role-based access).
+
+## Pages
+- [Home](https://msfrankieai.com/): AI receptionist for dental practices
+- [AI receptionist for medspas](https://msfrankieai.com/ai-receptionist-for-medspas.html)
+- [AI receptionist for fertility clinics](https://msfrankieai.com/ai-receptionist-for-fertility-clinics.html)
+- [AI receptionist for microblading studios](https://msfrankieai.com/ai-receptionist-for-microblading-studios.html)
+- [Missed-call calculator](https://msfrankieai.com/missed-call-calculator.html): free estimate of revenue lost to unanswered calls
+
+## Demo and booking
+- Demo audio: https://msfrankieai.com/ms-frankie-massage-demo.mp3 (scripted)
+- Book a demo call: https://calendar.app.google/PYAA2gPo3HA5cb4k7
